@@ -48,22 +48,25 @@ export function Header() {
     return () => mq.removeEventListener("change", onChange);
   }, []);
 
-  const menu = {
-    EN: [
-      { id: "about", label: "About" },
-      { id: "services", label: "Services" },
-      { id: "portfolio", label: "Projects" },
-      { id: "recommendations", label: "Testimonials" },
-      { id: "team", label: "Team" },
-    ],
-    AZ: [
-      { id: "about", label: "Haqqımızda" },
-      { id: "services", label: "Xidmətlər" },
-      { id: "portfolio", label: "Layihələr" },
-      { id: "recommendations", label: "Tövsiyə məktubları" },
-      { id: "team", label: "Komanda" },
-    ],
-  };
+const menu = {
+  EN: [
+    { id: "about", label: "About" },
+    { id: "services", label: "Services" },
+    { id: "portfolio", label: "Projects" },
+    { id: "current-projects", label: "Ongoing Projects" },
+    { id: "recommendations", label: "Testimonials" },
+    { id: "team", label: "Team" },
+  ],
+
+  AZ: [
+    { id: "about", label: "Haqqımızda" },
+    { id: "services", label: "Xidmətlər" },
+    { id: "portfolio", label: "Layihələr" },
+    { id: "current-projects", label: "Davam edən layihələr" },
+    { id: "recommendations", label: "Tövsiyə məktubları" },
+    { id: "team", label: "Komanda" },
+  ],
+};
 
   const scrollTo = (id) => {
     const el = document.getElementById(id);

@@ -7,4 +7,4 @@ export function TestimonialCard({ data }) {
       </div>
     </div>
   );
-}
+}  

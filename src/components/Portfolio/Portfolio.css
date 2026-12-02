@@ -1,6 +1,3 @@
-/* ==========
-   БАЗА
-========== */
 .portfolio {
   background: var(--beige);
 }
@@ -14,9 +11,6 @@ html:focus-within {
   scroll-behavior: smooth;
 }
 
-/* ==========
-   ХЕДЕР
-========== */
 .portfolio__header {
   display: flex;
   flex-direction: column;

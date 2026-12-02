@@ -4,7 +4,7 @@ import { useLang } from "../../context/LanguageContext";
 import "./ReferenceLetters.css";
 
 const translations = {
-  AZ: "Tövsiyə məktubları",
+  AZ: "Tövsiyə Məktubları",
   EN: "Letters of Appreciation",
 };
 

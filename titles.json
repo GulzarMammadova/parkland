@@ -1,0 +1,87 @@
+{
+  "projects": {
+    "state-customs-committee":{
+    "title": { "en": "State Customs Committee", "az": "Dövlət Gömrük Komitəsi"},
+    "client": { "en": "FF Group", "az": "FF Group" },
+    "createdAt": "2024-06-17"
+    },
+    "central-bank-of-azerbaijan":{
+    "title": { "en": "Sentral Bank of Azerbaijan", "az": "Azərbaycan Mərkəzi Bankı"},
+    "client": { "en": "Tekfen Construction", "az": "Tekfen İnşaat" },
+    "createdAt": "2024-06-10"
+    },
+    "heydar-aliyev-international-airport":{
+    "title":{"en":"Heydar Aliyev International Airport","az":"Heydər Әliyev adına Beynәlxalq Hava Limanı"},
+    "client": { "en": "GDM", "az": "GDM" },
+    "createdAt": "2024-06-09"
+    },
+    "chinar-restaurant":{
+    "title":{"en":"Chinar Restaurant","az":"Chinar Restoranı"},
+    "client": { "en": "GDM", "az": "GDM" },
+    "createdAt": "2024-06-01"
+    },    
+    "judo-federation": {
+    "title": { "en": "Judo Federation", "az": "Cüdo Federasiyası" },
+    "client": { "en": "FF Group", "az": "FF Group" },
+    "createdAt": "2023-11-01"
+    },
+    "central-park": {
+    "title": { "en": "Central Park", "az": "Mərkəzi Park" },
+    "client": { "en": "Ilk Construction", "az": "İlk Construction" },
+    "createdAt": "2022-11-01"
+    },
+    "kazakh-teacher-seminary": {
+    "title": { "en": "Kazakh Teacher Seminary", "az": "Qazax Müəllimlər Seminariyası" },
+    "client": { "en": "PMD Project", "az": "PMD Layihəsi" },
+    "createdAt": "2022-05-05"
+    },
+    "courtyard-by-marriot-baku":{
+    "title": { "en": "Courtyard by Marriot Baku", "az": "Courtyard by Marriot Bakı"},
+    "client": { "en": "Pasha Construction", "az": "Paşa İnşaat" },
+    "createdAt": "2021-01-01"
+    },
+    "kempinski-bayil-bay": {
+    "title": { "en": "Kempinski Bayil Bay", "az": "Kempinski Bayil Bay" },
+    "client": { "en": "Italdizayn", "az": "Italdizayn" },
+    "createdAt": "2020-11-01"
+    },
+    "white-city":{
+    "title": { "en": "White City", "az": "Ağ şəhər"},
+    "client": { "en": "Pasha Construction", "az": "Paşa İnşaat" },
+    "createdAt": "2020-02-02"
+    },
+
+    "ganja-medical-and-diagnostic-center":{
+    "title":{"en":"Ganja Medical and Diagnostic Center","az":"Gəncə Müalicə Diaqnostika Mərkəzi"},
+    "client": { "en": "GDM", "az": "GDM" },
+    "createdAt": "2017-01-01"
+    },
+    "kindergarten-named-after-zarifa-aliyeva": {
+    "title": { "en": "Kindergarten named after Zarifa Aliyeva", "az": "Zərifə Əliyeva adına uşaq bağçası" },
+    "client": { "en": "Heydar Aliyev Foundation", "az": "Heydər Əliyev Fondu" },
+    "createdAt": "2013-02-02"
+    },
+    "park-named-after-heydar-aliyev": {
+    "title": { "en": "Park Named After Heydar Aliyev", "az": "Heydər Əliyev adına park" },
+    "client": { "en": "Imishli City Council", "az": "İmişli Şəhər İcra Hakimiyyəti" },
+    "createdAt": "2012-01-01"
+    },
+    "ujar-heydar-aliyev-centre": {
+    "title": { "en": "Ujar Heydar Aliyev Centre", "az": "Ucar Heydər Əliyev Mərkəzi" },
+    "client": { "en": "Ministry Of Transport", "az": "Nəqliyyat Nazirliyi" },
+    "createdAt": "2011-01-01"
+    }
+  },
+
+  "clients": {
+    "Italdizayn": { "az": "Italdizayn" },
+    "Ilk Construction": { "az": "İlk Construction" },
+    "FF Group": { "az": "FF Group" },
+    "PMD Project": { "az": "PMD Layihəsi" },
+    "Ministry Of Transport": { "az": "Nəqliyyat Nazirliyi" },
+    "City Council": { "az": "Şəhər İcra Hakimiyyəti" },
+    "Heydar Aliyev Foundation": { "az": "Heydər Əliyev Fondu" },
+    "Pasha Construction": { "az": "Paşa İnşaat"},
+    "Tekfen Construction":{ "az": "Tekfen İnşaat"}
+  }
+}
