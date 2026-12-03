@@ -25,56 +25,16 @@ jobs:
       - name: Build project
         run: npm run build
 
-      
-      
-      
-      
-      - name: Verify deployed website files
-        env:
-          FTP_HOST: ${{ secrets.FTP_HOST }}
-          FTP_USER: ${{ secrets.FTP_USER }}
-          FTP_PASS: ${{ secrets.FTP_PASS }}
-        run: |
-          python - <<'PY'
-          import os
-          from ftplib import FTP
-          from io import BytesIO
+     
 
-          host = os.environ["FTP_HOST"]
-          host = host.replace("ftp://", "").replace("ftps://", "").strip("/")
+      - name: Deploy to Hostinger FTP
+        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
+        with:
+          server: ${{ secrets.FTP_HOST }}
+          username: ${{ secrets.FTP_USER }}
+          password: ${{ secrets.FTP_PASS }}
+          local-dir: dist/
+          server-dir: ./
+          state-name: .ftp-deploy-sync-state-v5.json
+          log-level: verbose
 
-          ftp = FTP(host, timeout=20)
-          ftp.login(os.environ["FTP_USER"], os.environ["FTP_PASS"])
-
-          print("FTP ROOT:", ftp.pwd())
-
-          print("\n--- ROOT ASSETS ---")
-          ftp.cwd("assets")
-          print("ASSETS PATH:", ftp.pwd())
-
-          files = sorted(ftp.nlst())
-          for name in files:
-              print(name)
-
-          print("\n--- CHECK EXPECTED FILES ---")
-          for name in [
-              "index-UBnZO8sb.js",
-              "index-CniT7yKB.css",
-              "index-D9BLn5ad.js",
-              "index-BW8cpqDy.css"
-          ]:
-              print(name, "EXISTS" if name in files else "NOT FOUND")
-
-          ftp.cwd("..")
-
-          print("\n--- ROOT INDEX.HTML REFERENCES ---")
-          buffer = BytesIO()
-          ftp.retrbinary("RETR index.html", buffer.write)
-          html = buffer.getvalue().decode("utf-8", errors="replace")
-
-          for line in html.splitlines():
-              if ".js" in line or ".css" in line:
-                  print(line.strip())
-
-          ftp.quit()
-          PY
