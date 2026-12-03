@@ -34,5 +34,4 @@ jobs:
           local-dir: dist/
           server-dir: ${{ secrets.FTP_DIR }}
           state-name: .ftp-deploy-sync-state-v2.json
-          dry-run: true
           log-level: verbose
