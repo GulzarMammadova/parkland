@@ -27,14 +27,52 @@ jobs:
 
       
       
-      - name: Deploy to Hostinger FTP
-        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
-        with:
-          server: ${{ secrets.FTP_HOST }}
-          username: ${{ secrets.FTP_USER }}
-          password: ${{ secrets.FTP_PASS }}
-          local-dir: dist/
-          server-dir: /home/u203369300/domains/parkland.az/public_html/
-          state-name: .ftp-deploy-sync-state-v4.json
-          dry-run: true
-          log-level: verbose
+      
+      - name: Diagnose FTP directories
+        env:
+          FTP_HOST: ${{ secrets.FTP_HOST }}
+          FTP_USER: ${{ secrets.FTP_USER }}
+          FTP_PASS: ${{ secrets.FTP_PASS }}
+        run: |
+          python - <<'PY'
+          import os
+          from ftplib import FTP
+
+          host = os.environ["FTP_HOST"]
+          host = host.replace("ftp://", "").replace("ftps://", "").strip("/")
+
+          ftp = FTP()
+          ftp.connect(host, 21, timeout=20)
+          ftp.login(
+              os.environ["FTP_USER"],
+              os.environ["FTP_PASS"]
+          )
+
+          def show_contents(label):
+              print(f"\n--- {label} ---")
+              try:
+                  for item in ftp.nlst():
+                      print(item)
+              except Exception as error:
+                  print("Listing error:", error)
+
+          print("FTP PWD after login:", ftp.pwd())
+          show_contents("FTP root")
+
+          try:
+              ftp.cwd("public_html")
+              print("\nPWD inside public_html:", ftp.pwd())
+              show_contents("public_html contents")
+
+              try:
+                  ftp.cwd("assets")
+                  print("\nPWD inside assets:", ftp.pwd())
+                  show_contents("assets contents")
+              except Exception as error:
+                  print("\nNo assets folder:", error)
+
+          except Exception as error:
+              print("\npublic_html folder not found:", error)
+
+          ftp.quit()
+          PY
