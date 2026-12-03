@@ -24,7 +24,7 @@ jobs:
       - name: Build project
         run: npm run build
 
-      - name: Deploy to Hostinger FTP
+            - name: Deploy to Hostinger FTP
         uses: SamKirkland/FTP-Deploy-Action@v4.3.5
         with:
           server: ${{ secrets.FTP_HOST }}
@@ -32,5 +32,6 @@ jobs:
           password: ${{ secrets.FTP_PASS }}
           local-dir: dist/
           server-dir: ${{ secrets.FTP_DIR }}
+          state-name: .ftp-deploy-sync-state-v2.json
           dry-run: true
           log-level: verbose
