@@ -32,3 +32,5 @@ jobs:
           password: ${{ secrets.FTP_PASS }}
           local-dir: dist/
           server-dir: ${{ secrets.FTP_DIR }}
+          dry-run: true
+          log-level: verbose
