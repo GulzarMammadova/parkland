@@ -28,7 +28,8 @@ jobs:
       
       
       
-      - name: Diagnose FTP directories
+      
+      - name: Verify deployed website files
         env:
           FTP_HOST: ${{ secrets.FTP_HOST }}
           FTP_USER: ${{ secrets.FTP_USER }}
@@ -37,42 +38,43 @@ jobs:
           python - <<'PY'
           import os
           from ftplib import FTP
+          from io import BytesIO
 
           host = os.environ["FTP_HOST"]
           host = host.replace("ftp://", "").replace("ftps://", "").strip("/")
 
-          ftp = FTP()
-          ftp.connect(host, 21, timeout=20)
-          ftp.login(
-              os.environ["FTP_USER"],
-              os.environ["FTP_PASS"]
-          )
+          ftp = FTP(host, timeout=20)
+          ftp.login(os.environ["FTP_USER"], os.environ["FTP_PASS"])
 
-          def show_contents(label):
-              print(f"\n--- {label} ---")
-              try:
-                  for item in ftp.nlst():
-                      print(item)
-              except Exception as error:
-                  print("Listing error:", error)
+          print("FTP ROOT:", ftp.pwd())
 
-          print("FTP PWD after login:", ftp.pwd())
-          show_contents("FTP root")
+          print("\n--- ROOT ASSETS ---")
+          ftp.cwd("assets")
+          print("ASSETS PATH:", ftp.pwd())
 
-          try:
-              ftp.cwd("public_html")
-              print("\nPWD inside public_html:", ftp.pwd())
-              show_contents("public_html contents")
+          files = sorted(ftp.nlst())
+          for name in files:
+              print(name)
 
-              try:
-                  ftp.cwd("assets")
-                  print("\nPWD inside assets:", ftp.pwd())
-                  show_contents("assets contents")
-              except Exception as error:
-                  print("\nNo assets folder:", error)
+          print("\n--- CHECK EXPECTED FILES ---")
+          for name in [
+              "index-UBnZO8sb.js",
+              "index-CniT7yKB.css",
+              "index-D9BLn5ad.js",
+              "index-BW8cpqDy.css"
+          ]:
+              print(name, "EXISTS" if name in files else "NOT FOUND")
 
-          except Exception as error:
-              print("\npublic_html folder not found:", error)
+          ftp.cwd("..")
+
+          print("\n--- ROOT INDEX.HTML REFERENCES ---")
+          buffer = BytesIO()
+          ftp.retrbinary("RETR index.html", buffer.write)
+          html = buffer.getvalue().decode("utf-8", errors="replace")
+
+          for line in html.splitlines():
+              if ".js" in line or ".css" in line:
+                  print(line.strip())
 
           ftp.quit()
           PY
