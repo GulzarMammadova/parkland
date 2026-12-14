@@ -207,7 +207,7 @@ DESKTOP — HORIZONTAL GALLERY
 
   .rl-gallery {
   display: grid;
-  grid-template-columns: repeat(3, 240px);
+  grid-template-columns: repeat(2, 240px);
   justify-content: center;
   gap: 48px;
   }

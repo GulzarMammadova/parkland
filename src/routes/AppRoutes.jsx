@@ -8,7 +8,6 @@ import GalleryAdmin from "../components/GalleryAdmin";
 import { Hero } from "../components/Hero/Hero";
 import { About } from "../components/About/About";
 import { Services } from "../components/Services/Services";
-import { Team } from "../components/Team/Team";
 import { Portfolio } from "../components/Portfolio/Portfolio";
 import { ReferenceLetters } from "../components/ReferenceLetters/ReferenceLetters";
 import CurrentProjects from "../components/CurrentProjects/CurrentProjects";
@@ -29,7 +28,6 @@ export function AppRoutes() {
               <Portfolio />
               <CurrentProjects/>
               <ReferenceLetters /> 
-              <Team />
             </PageFade>
           }
         />

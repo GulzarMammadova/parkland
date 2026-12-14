@@ -55,7 +55,7 @@ const menu = {
     { id: "portfolio", label: "Projects" },
     { id: "current-projects", label: "Ongoing Projects" },
     { id: "recommendations", label: "Testimonials" },
-    { id: "team", label: "Team" },
+    // { id: "team", label: "Team" },
   ],
 
   AZ: [
@@ -64,7 +64,7 @@ const menu = {
     { id: "portfolio", label: "Layihələr" },
     { id: "current-projects", label: "Davam edən layihələr" },
     { id: "recommendations", label: "Tövsiyə məktubları" },
-    { id: "team", label: "Komanda" },
+    // { id: "team", label: "Komanda" },
   ],
 };
 
